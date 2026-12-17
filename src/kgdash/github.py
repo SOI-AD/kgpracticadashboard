@@ -85,8 +85,13 @@ class GitHubClient:
         )
         status, response = self._transport(request)
         if status >= 400:
-            # Path only: query strings and bodies stay out of logs.
-            raise GitHubError(f"{method} {url.split('?')[0]} failed with HTTP {status}")
+            # URL path + GitHub's own reason only: query strings and request bodies stay out of logs.
+            try:
+                reason = str(json.loads(response).get("message", ""))[:200]
+            except (ValueError, AttributeError):
+                reason = ""
+            detail = f": {reason}" if reason else ""
+            raise GitHubError(f"{method} {url.split('?')[0]} failed with HTTP {status}{detail}")
         return json.loads(response)
 
     def list_forks(self, repo: str) -> list[Fork]:

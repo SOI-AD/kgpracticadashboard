@@ -60,7 +60,7 @@ def test_fetch_maps_missing_files_and_gone_forks():
 
 def test_http_error_is_raised_without_query_string():
     client = GitHubClient("token", FakeGitHub([], {}, status=401))
-    with pytest.raises(GitHubError, match=r"forks failed with HTTP 401$"):
+    with pytest.raises(GitHubError, match=r"forks failed with HTTP 401: Bad credentials$"):
         client.list_forks("SOI-AD/course")
 
 
