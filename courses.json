@@ -1,0 +1,6 @@
+{
+  "courses": [
+    { "repo": "SOI-AD/oop-python-course", "label": "OOP in Python" },
+    { "repo": "SOI-AD/dsa-six-patterns-course", "label": "DSA: six patterns" }
+  ]
+}
